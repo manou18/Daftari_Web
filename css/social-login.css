@@ -17,3 +17,14 @@
 .social-panel .form-input { width: 100%; box-sizing: border-box; color: #14283C; background: #F9FBFD; border: 1.5px solid #C9D6E4; }
 .social-panel .social-msg { color: #B42318; min-height: 1em; }
 .social-panel .social-cancel { background: transparent; color: #1F4A6E; border: 0; }
+
+/* Links under the login/register forms ("نسيت كلمة المرور؟", "أنشئ حساباً"):
+   an older rule made them white, which is invisible on the white card. */
+body .lock-wrap .lock-card .lock-owner-link {
+  color: #1F4A6E;
+  font-size: 0.92rem;
+  min-height: 44px;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+:root[data-theme="dark"] body .lock-wrap .lock-card .lock-owner-link { color: #9CC3E8; }
