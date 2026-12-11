@@ -1,6 +1,10 @@
 // Daftari service worker: lets the web version open and work without internet.
-// Bump VERSION whenever you deploy changes to files that have no ?v= suffix.
-const VERSION = 'daftari-v1';
+//
+// Updates are AUTOMATIC: pages, scripts and styles are always requested from the
+// server first (revalidated, so a changed file is downloaded at once) and the saved
+// copy is used only when there is no connection. You never need to change a version
+// number after editing those files.
+const CACHE = 'daftari-cache';
 const SHELL = [
   "./",
   "css/corporate-theme.css",
@@ -60,17 +64,29 @@ const INSIDE_APP = self.location.hostname === 'appassets.androidplatform.net';
 self.addEventListener('install', event => {
   self.skipWaiting();
   if (INSIDE_APP) return;
-  event.waitUntil(caches.open(VERSION).then(cache =>
+  event.waitUntil(caches.open(CACHE).then(cache =>
     Promise.all(SHELL.map(url => cache.add(url).catch(() => null)))));
 });
 
 self.addEventListener('activate', event => {
   event.waitUntil((async () => {
     const keys = await caches.keys();
-    await Promise.all(keys.filter(k => k !== VERSION).map(k => caches.delete(k)));
+    await Promise.all(keys.filter(k => k !== CACHE).map(k => caches.delete(k)));
     await self.clients.claim();
   })());
 });
+
+// Network first: fresh copy when online (revalidated with the server), saved copy when offline.
+async function networkFirst(req, key) {
+  const cache = await caches.open(CACHE);
+  try {
+    const fresh = await fetch(req.url, { cache: 'no-cache', credentials: 'same-origin' });
+    if (fresh.ok) cache.put(key || req, fresh.clone()).catch(() => null);
+    return fresh;
+  } catch (e) {
+    return (await cache.match(key || req)) || (await cache.match(req, { ignoreSearch: true })) || Response.error();
+  }
+}
 
 self.addEventListener('fetch', event => {
   const req = event.request;
@@ -78,39 +94,24 @@ self.addEventListener('fetch', event => {
   const url = new URL(req.url);
   if (url.origin !== self.location.origin) return;          // server API, Google, Telegram…
 
-  // Pages: network first, fall back to the cached app shell when offline.
+  // Pages: always the newest index.html; offline -> the saved app shell.
   if (req.mode === 'navigate') {
-    event.respondWith((async () => {
-      try {
-        const fresh = await fetch(req);
-        const cache = await caches.open(VERSION);
-        cache.put('./', fresh.clone()).catch(() => null);
-        return fresh;
-      } catch (e) {
-        return (await caches.match('./')) || (await caches.match('index.html')) || Response.error();
-      }
-    })());
+    event.respondWith(networkFirst(req, './'));
     return;
   }
 
-  // Heavy static files (fonts, OCR engine, libraries): cache first, fill on first use.
-  if (/\/(fonts|vendor|icons)\//.test(url.pathname)) {
+  // Big files that never change in place (fonts, OCR engine, libraries): cache first.
+  if (/\/(fonts|vendor)\//.test(url.pathname)) {
     event.respondWith((async () => {
       const hit = await caches.match(req);
       if (hit) return hit;
       const res = await fetch(req);
-      if (res.ok) (await caches.open(VERSION)).put(req, res.clone()).catch(() => null);
+      if (res.ok) (await caches.open(CACHE)).put(req, res.clone()).catch(() => null);
       return res;
     })());
     return;
   }
 
-  // Everything else (JS/CSS/manifest): show the cached copy at once, refresh it in the background.
-  event.respondWith((async () => {
-    const cache = await caches.open(VERSION);
-    const hit = await cache.match(req);
-    const refresh = fetch(req).then(res => { if (res.ok) cache.put(req, res.clone()); return res; })
-                              .catch(() => null);
-    return hit || (await refresh) || Response.error();
-  })());
+  // Everything else (JS, CSS, icons, manifest): newest version first.
+  event.respondWith(networkFirst(req));
 });
