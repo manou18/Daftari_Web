@@ -1,0 +1,19 @@
+/* Social sign-in buttons + sheets */
+.social-box[hidden], .social-btn[hidden] { display: none !important; }
+.social-box { margin-top: 4px; }
+.social-sep { display: flex; align-items: center; gap: 10px; font-size: 13px; opacity: .8; margin: 6px 0 10px; }
+.social-sep::before, .social-sep::after { content: ''; flex: 1; height: 1px; background: currentColor; opacity: .25; }
+.social-row { display: flex; gap: 10px; }
+.social-btn { flex: 1; min-height: 48px; display: flex; align-items: center; justify-content: center; gap: 8px;
+  border: 1.5px solid #C9D6E4; border-radius: 12px; background: #fff; color: #14283C; cursor: pointer;
+  font: 500 14px inherit; font-family: inherit; }
+.social-btn:active { background: #EEF4FA; }
+.social-sheet { position: fixed; inset: 0; z-index: 9999; background: rgba(10, 20, 32, .55);
+  display: flex; align-items: center; justify-content: center; padding: 20px; direction: rtl; }
+.social-panel { width: 100%; max-width: 360px; background: #fff; color: #14283C; border-radius: 20px;
+  padding: 22px 20px; display: flex; flex-direction: column; gap: 10px; box-shadow: 0 16px 48px rgba(0,0,0,.3); }
+.social-panel h2 { margin: 0; font-size: 18px; }
+.social-panel p { margin: 0; font-size: 13.5px; line-height: 1.7; color: #3A4A5C; }
+.social-panel .form-input { width: 100%; box-sizing: border-box; color: #14283C; background: #F9FBFD; border: 1.5px solid #C9D6E4; }
+.social-panel .social-msg { color: #B42318; min-height: 1em; }
+.social-panel .social-cancel { background: transparent; color: #1F4A6E; border: 0; }

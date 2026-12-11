@@ -1,0 +1,499 @@
+/* ===================================================================
+   Daftari — الطابع المؤسسي الهادئ (Corporate / calm theme)
+   Loaded last. Overrides only: الألوان الأساسية، البطاقة الرئيسية
+   (home-header)، شريط البحث الصوتي، شبكة البطاقات، والتنقل السفلي.
+   لا يغيّر أي id أو class أو سلوك — طبقة بصرية فقط.
+   =================================================================== */
+
+:root {
+  /* ---- لوحة ألوان مؤسسية هادئة: أزرق رمادي داكن + أخضر مزرق كلون ثانوي ---- */
+  --brand-50:  #EEF2F6;
+  --brand-100: #DEE6ED;
+  --brand-200: #BFCEDC;
+  --brand-500: #4A6A86;
+  --brand-600: #35546F;
+  --brand-700: #24415A;
+  --brand-900: #16293B;
+  --rgb-brand: 53, 84, 111;
+  --rgb-navy: 22, 41, 59;
+
+  --accent: #0E7C86;        /* أخضر مزرق هادئ — للتمييز وليس للزينة */
+  --rgb-accent: 14, 124, 134;
+
+  --canvas: #F3F5F8;
+  --surface: #FFFFFF;
+  --line: #DEE3E9;
+
+  /* ظلال أهدأ وأقل عمقًا من نمط الزجاج */
+  --shadow-sm: 0 1px 2px rgba(var(--rgb-navy), 0.06);
+  --shadow-md: 0 2px 8px rgba(var(--rgb-navy), 0.08);
+  --shadow-lg: 0 4px 14px rgba(var(--rgb-navy), 0.10);
+}
+
+/* ------------------------------------------------------------------
+   1. البطاقة الرئيسية (home-header) — لون واحد هادئ، بلا تدرّج لامع
+   ------------------------------------------------------------------ */
+body .home-header {
+  background: var(--brand-700);
+  box-shadow: none;
+  border-radius: 18px;
+}
+body .home-header::before { display: none; } /* إزالة اللمعان القطري */
+
+body .home-header .app-title { color: #fff; text-shadow: none; }
+body .home-header .app-title-logo {
+  border-radius: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.30);
+  box-shadow: none;
+}
+body .home-header .greeting-text { color: rgba(255, 255, 255, 0.82); }
+body .home-header .date-text {
+  background: rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(255, 255, 255, 0.20);
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  color: #fff;
+}
+body .home-header .avatar-btn {
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  box-shadow: none;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+
+/* بطاقات الصوت/المسح داخل البطاقة الرئيسية: سطح واحد هادئ بلا زجاج */
+body .home-header .voice-banner {
+  background: rgba(255, 255, 255, 0.10);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 12px;
+  box-shadow: none;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+body .home-header .voice-banner:active { background: rgba(255, 255, 255, 0.16); }
+body .home-header .voice-banner-icon { background: rgba(255, 255, 255, 0.14); }
+body .voice-banner .voice-mic-icon,
+body .home-header .voice-banner-icon .ui-icon { animation: none; } /* إزالة النبض */
+
+:root[data-theme="dark"] body .home-header .voice-banner {
+  background: rgba(255, 255, 255, 0.07);
+  border-color: rgba(255, 255, 255, 0.14);
+  box-shadow: none;
+}
+
+/* ------------------------------------------------------------------
+   2. شبكة البطاقات — بطاقات مسطّحة بحدّ واحد، أيقونات بلون واحد هادئ
+   ------------------------------------------------------------------ */
+body .card {
+  border-radius: 14px;
+  border: 1px solid var(--line);
+  box-shadow: none;
+  padding: 18px 14px;
+}
+body .card::after { display: none; }
+body .card:active { box-shadow: var(--shadow-sm); transform: none; }
+
+/* توحيد الأيقونات بخلفية هادئة واحدة بدل الألوان المتعددة الصارخة */
+body .card-icon,
+body .card-icon.green,
+body .card-icon.blue,
+body .card-icon.brown,
+body .card-icon.rose,
+body .card-icon.orange {
+  background: var(--brand-50);
+  color: var(--brand-700);
+  border-radius: 10px;
+  box-shadow: none;
+}
+/* شريط جانبي رفيع جدًا للتمييز بين الأقسام دون صخب لوني */
+body .card.card-green  { border-right: 3px solid var(--accent); }
+body .card.card-blue   { border-right: 3px solid var(--brand-600); }
+body .card.card-brown  { border-right: 3px solid var(--brand-500); }
+body .card.card-rose   { border-right: 3px solid var(--danger); }
+body .card.card-orange { border-right: 3px solid var(--warning-strong); }
+
+body .card-title { font-weight: 600; }
+body .card-desc { color: var(--muted); }
+
+/* ------------------------------------------------------------------
+   3. التنقل السفلي — شريط مصمت واضح بدل الزجاج الضبابي
+   ------------------------------------------------------------------ */
+body .bottom-nav {
+  background: var(--surface);
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  border-top: 1px solid var(--line);
+}
+body .nav-item { color: var(--muted); }
+body .nav-item .nav-icon { color: inherit; }
+body .nav-item.active,
+body .nav-item.active .nav-icon,
+body .nav-item.active span:last-child {
+  color: var(--accent);
+}
+body .nav-item.active .nav-icon { transform: none; }
+body .nav-item.active::before {
+  content: '';
+  position: absolute;
+  top: -1px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 22px;
+  height: 2px;
+  background: var(--accent);
+  border-radius: 0 0 2px 2px;
+}
+
+/* ------------------------------------------------------------------
+   4. سطوح البطاقات في باقي الشاشات — إزالة تأثير الزجاج والتمويه
+   ------------------------------------------------------------------ */
+body .class-card,
+body .note-card,
+body .tool-card,
+body .work-card,
+body .meeting-card,
+body .lesson-card,
+body .lesson-card-mini,
+body .note-card-mini,
+body .student-list-item,
+body .ranking-item,
+body .attendance-item,
+body .att-row,
+body .pay-card,
+body .pay-confirm,
+body .lock-card,
+body .owner-card,
+body .settings-item,
+body .settings-list .settings-item,
+body .settings-card,
+body .stats-row .stat-card,
+body .otp-box,
+body .timetable-photo-card,
+body .history-row,
+body .integration-row,
+body .pay-method {
+  background-color: var(--surface);
+  background-image: none;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  box-shadow: none;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+body .empty-state,
+body .scan-empty,
+body .scan-empty-compact,
+body .owner-empty {
+  border-style: dashed;
+  border-color: var(--line);
+  background-color: var(--surface);
+}
+@media (hover: hover) and (pointer: fine) {
+  body .card:hover,
+  body .class-card:hover,
+  body .note-card:hover,
+  body .tool-card:hover,
+  body .meeting-card:hover,
+  body .student-list-item:hover,
+  body .history-row:hover,
+  body .settings-item:hover {
+    transform: none;
+    box-shadow: var(--shadow-sm);
+  }
+}
+body .class-card:active,
+body .note-card:active,
+body .tool-card:active,
+body .meeting-card:active,
+body .settings-item:active {
+  transform: none;
+  box-shadow: none;
+}
+
+/* أيقونات موحّدة بلون واحد هادئ بدل الفقاعات المتدرجة */
+body .tool-icon,
+body .setting-icon,
+body .settings-icon,
+body .settings-section-icon,
+body .lock-card-icon {
+  width: 44px;
+  height: 44px;
+  border-radius: 10px;
+  color: var(--brand-700);
+  background: var(--brand-50);
+  box-shadow: none;
+}
+body .empty-state .emoji,
+body .scan-empty-icon,
+body .scan-empty-compact .scan-empty-icon,
+body .lock-logo,
+body .pay-hero-icon,
+body .owner-hero-icon,
+body .pay-done-icon {
+  color: var(--brand-700);
+  background: var(--brand-50);
+  box-shadow: none;
+}
+
+/* ------------------------------------------------------------------
+   5. الأزرار — مسطّحة، لون واحد مؤسسي بدل التدرجات اللامعة
+   ------------------------------------------------------------------ */
+body .btn,
+body .btn-primary,
+body .btn-secondary,
+body .btn-success,
+body .btn-danger,
+body .btn-outline,
+body .att-btn,
+body .btn-icon {
+  border-radius: 10px;
+  font-weight: 600;
+  letter-spacing: 0;
+}
+body .btn-primary,
+body .btn-primary:disabled {
+  background-image: none;
+  background: var(--brand-700);
+  box-shadow: none;
+  border: none;
+}
+body .btn-secondary {
+  background-image: none;
+  background: var(--brand-50);
+  color: var(--brand-700);
+  border: 1px solid var(--line);
+  box-shadow: none;
+}
+body .btn-success {
+  background-image: none;
+  background: var(--success);
+  box-shadow: none;
+}
+body .btn-danger {
+  background-image: none;
+  background: var(--danger);
+  box-shadow: none;
+}
+body .btn-outline {
+  background-color: var(--surface);
+  border: 1px solid var(--line);
+  color: var(--brand-700);
+  box-shadow: none;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+body .btn-icon {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  color: var(--brand-700);
+  box-shadow: none;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+body .btn:not(:disabled):active,
+body .att-btn:not(:disabled):active {
+  transform: scale(0.98);
+  filter: none;
+}
+
+/* ------------------------------------------------------------------
+   6. الحقول — حواف واضحة هادئة بدل الزجاج المموّه
+   ------------------------------------------------------------------ */
+body .input-field,
+body .form-input,
+body .form-select,
+body .search-input,
+body .voice-select,
+body .note-input,
+body .vs-input,
+body .vs-note-input,
+body .grade-input,
+body .grades-table input {
+  background-color: var(--surface);
+  background-image: none;
+  border: 1px solid var(--line);
+  box-shadow: none;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+body .input-field:focus,
+body .form-input:focus,
+body .form-select:focus,
+body .search-input:focus,
+body .voice-select:focus,
+body .note-input:focus,
+body .vs-input:focus,
+body .vs-note-input:focus,
+body .grade-input:focus {
+  border-color: var(--brand-500);
+  background-color: var(--surface);
+  box-shadow: 0 0 0 3px rgba(var(--rgb-brand), 0.12);
+}
+body .form-select,
+body .voice-select {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%2324415A' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: left 14px center;
+}
+
+/* ------------------------------------------------------------------
+   7. النوافذ المنبثقة (modal-sheet) — سطح مصمت بدل الزجاج
+   ------------------------------------------------------------------ */
+body .camera-overlay {
+  background: rgba(var(--rgb-navy), 0.55);
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+body .modal-sheet {
+  background-color: var(--surface);
+  background-image: none;
+  border: 1px solid var(--line);
+  box-shadow: 0 -4px 24px rgba(var(--rgb-navy), 0.12);
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+
+/* ------------------------------------------------------------------
+   8. خلفية الصفحة المتحركة (aurora) — إزالتها لصالح لون ساكن هادئ
+   ------------------------------------------------------------------ */
+body::before,
+body::after { display: none; }
+body { background: var(--canvas); }
+
+/* ------------------------------------------------------------------
+   9. زر الرجوع، الزر العائم، الأزرار الدائرية (fab)
+   ------------------------------------------------------------------ */
+body .back-btn {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  box-shadow: none;
+  border-radius: 10px;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+body .fab {
+  background-image: none;
+  background: var(--brand-700);
+  box-shadow: var(--shadow-md);
+}
+@media (hover: hover) and (pointer: fine) {
+  body .btn-primary:not(:disabled):hover {
+    transform: none;
+    filter: none;
+    box-shadow: none;
+  }
+}
+
+/* ------------------------------------------------------------------
+   10. علامات التبويب (tabs) والشارات (badges) والجداول
+   ------------------------------------------------------------------ */
+body .tabs,
+body .tabs-container,
+body .voice-mode-toggle,
+body .stats-tabs {
+  background: var(--brand-50);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 4px;
+  box-shadow: none;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+body .tab.active,
+body .tab-item.active,
+body .voice-mode-btn.active,
+body .stats-tab.active {
+  color: var(--brand-700);
+  background: var(--surface);
+  box-shadow: none;
+}
+body .class-card-badge,
+body .att-badge,
+body .vm-chip,
+body .owner-count,
+body .settings-chip,
+body .settings-status,
+body .ranking-item .rank-number,
+body .grade-good, body .grade-ok, body .grade-bad,
+body .integration-badge {
+  border: 1px solid var(--line);
+  box-shadow: none;
+}
+body .grades-table-wrapper {
+  background-color: var(--surface);
+  background-image: none;
+  border: 1px solid var(--line);
+  box-shadow: none;
+}
+body .grades-table td { border-bottom: 1px solid var(--line); }
+
+/* ------------------------------------------------------------------
+   11. شاشة القفل/الاشتراك — لون واحد هادئ بدل التدرج الليلي اللامع
+   ------------------------------------------------------------------ */
+body .lock-wrap,
+body .subscription-lock-wrap {
+  background: var(--brand-700);
+  box-shadow: none;
+}
+body .lock-wrap::before { display: none; }
+body .lock-wrap .lock-logo-img { box-shadow: none; border-color: rgba(255,255,255,0.30); }
+body .lock-wrap .lock-card {
+  background-color: var(--surface);
+  background-image: none;
+  border: 1px solid var(--line);
+  box-shadow: var(--shadow-md);
+}
+:root[data-theme="dark"] body .lock-wrap .lock-card {
+  background-color: var(--surface);
+  border-color: var(--line);
+}
+
+/* ------------------------------------------------------------------
+   12. متفرقات: شريط الحفظ، شريط الصوت داخل الشاشات، المايك، النقاط
+   ------------------------------------------------------------------ */
+body .voice-banner,
+body .scan-banner {
+  background: var(--brand-700);
+  background-image: none;
+  box-shadow: none;
+}
+body .mic-btn { box-shadow: none; background: var(--brand-700); }
+body .day-dot { box-shadow: none; }
+
+/* ------------------------------------------------------------------
+   13. حقل كلمة المرور — أيقونة عين داخل الحقل بدل زر نصي كامل
+   ------------------------------------------------------------------ */
+body .password-field-wrap { position: relative; }
+body .password-field-wrap .form-input { padding-inline-end: 44px; }
+body .password-toggle-btn {
+  position: absolute;
+  top: 50%;
+  inset-inline-end: 10px;
+  transform: translateY(-50%);
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: transparent;
+  border: none;
+  color: var(--muted);
+  cursor: pointer;
+}
+body .password-toggle-btn svg { width: 19px; height: 19px; }
+body .password-toggle-btn:active { color: var(--brand-700); }
+
+/* ------------------------------------------------------------------
+   14. روابط ثانوية في شاشات الدخول — نص بسيط بدل زر مكتمل
+   ------------------------------------------------------------------ */
+body .auth-links {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  margin-top: 14px;
+}
+body .auth-links .lock-owner-link { margin-top: 0; }
