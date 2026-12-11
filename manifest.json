@@ -1,0 +1,32 @@
+{
+  "name": "Daftari",
+  "short_name": "Daftari",
+  "description": "دفتر نقاط وحضور وملاحظات للمعلمين، يعمل دون إنترنت.",
+  "start_url": "/index.html",
+  "display": "standalone",
+  "background_color": "#F4F7FC",
+  "theme_color": "#24415A",
+  "orientation": "portrait",
+  "dir": "rtl",
+  "lang": "ar",
+  "icons": [
+    {
+      "src": "icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon-512-maskable.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}
